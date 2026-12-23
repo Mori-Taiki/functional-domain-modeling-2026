@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11 (C# 15 / F# 11)
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Verify Deterministic Type Generation & Run All Tests
+        run: |
+          dotnet run --project spec-to-types/SpecToTypes/SpecToTypes.csproj -- --spec spec-to-types/sleep-spec.txt --target both
+          dotnet test FunctionalDomainModeling.sln --nologo
+          dotnet run -c Release --project tools/CompareTests/CompareTests.csproj
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Marp CLI
+        run: npm ci
+
+      - name: Build Slides (HTML)
+        run: npm run slides:html
+
+      - name: Upload Slides HTML Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: slides-html
+          path: dist/slides.html

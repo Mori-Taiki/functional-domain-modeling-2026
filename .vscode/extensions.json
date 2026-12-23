@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csdevkit",
+    "ionide.ionide-fsharp",
+    "marp-team.marp-vscode",
+    "bierner.markdown-mermaid"
+  ]
+}

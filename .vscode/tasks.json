@@ -1,0 +1,74 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. 実測比較レポート (npm run compare)",
+      "type": "shell",
+      "command": "npm run compare",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "2. ライブデモ: C# 15 CLI 型生成＆ビルド (npm run demo:cli)",
+      "type": "shell",
+      "command": "npm run demo:cli",
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "3. ライブデモの変更をリセット (npm run demo:reset)",
+      "type": "shell",
+      "command": "npm run demo:reset",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "4. 全テスト実行 (npm test)",
+      "type": "shell",
+      "command": "npm test",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "5. F# / C# 15 型定義の決定論的生成を確認 (npm run spec:generate)",
+      "type": "shell",
+      "command": "npm run spec:generate",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "6. Marp スライドプレビューを起動 (npm run slides:serve)",
+      "type": "shell",
+      "command": "npm run slides:serve",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

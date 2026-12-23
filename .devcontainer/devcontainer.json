@@ -1,0 +1,57 @@
+{
+  "name": "Functional Domain Modeling Talk (.NET 11 C# 15 / F# 11 + Marp)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    },
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "ionide.ionide-fsharp",
+        "marp-team.marp-vscode",
+        "bierner.markdown-mermaid"
+      ],
+      "settings": {
+        "dotnet.defaultSolution": "FunctionalDomainModeling.sln",
+        "dotnet.projectsystem.cacheInProjectFolder": true,
+        "markdown.marp.themes": [
+          "./slides/themes/conf-theme.css"
+        ],
+        "markdown.marp.enableHtml": true,
+        "FSharp.inlayHints.typeAnnotations": true,
+        "FSharp.inlayHints.parameterNames": true,
+        "editor.tabSize": 4,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "forwardPorts": [
+    8080
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "Marp Slide Preview",
+      "onAutoForward": "notify"
+    }
+  },
+  "updateContentCommand": "bash .devcontainer/setup.sh",
+  "postAttachCommand": "bash .devcontainer/welcome.sh",
+  "waitFor": "updateContentCommand",
+  "remoteUser": "vscode"
+}

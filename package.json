@@ -1,0 +1,34 @@
+{
+  "name": "functional-domain-modeling-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "テックカンフ2026冬『娘よ、親に向かってなんだそのオプショナル型は』— 素朴なオブジェクト指向 vs 関数型ドメインモデルのテスト分量・実行速度実測比較（C# 15 / F# 11 / Marp）",
+  "scripts": {
+    "build": "dotnet build FunctionalDomainModeling.sln",
+    "test": "dotnet test FunctionalDomainModeling.sln",
+    "test:naive": "dotnet test naive-oop/NaiveOop.Tests/NaiveOop.Tests.csproj --filter FullyQualifiedName~InMemoryTests",
+    "test:functional": "dotnet test functional/Functional.Tests/Functional.Tests.csproj --filter FullyQualifiedName~InMemoryCoreTests",
+    "test:db:naive": "dotnet test naive-oop/NaiveOop.Tests/NaiveOop.Tests.csproj --filter FullyQualifiedName~DbTests",
+    "test:db:functional": "dotnet test functional/Functional.Tests/Functional.Tests.csproj --filter \"FullyQualifiedName~InMemoryCoreTests|FullyQualifiedName~ShellDbTests\"",
+    "compare": "dotnet run -c Release --project tools/CompareTests/CompareTests.csproj",
+    "spec:generate": "dotnet run --project spec-to-types/SpecToTypes/SpecToTypes.csproj -- --spec spec-to-types/sleep-spec.txt --target both",
+    "spec:fsharp": "dotnet run --project spec-to-types/SpecToTypes/SpecToTypes.csproj -- --spec spec-to-types/sleep-spec.txt --target fsharp --fsharp-module SleepTracking.FSharpDemo.GeneratedTypes --out spec-to-types/FSharpDemo/GeneratedTypes.fs",
+    "spec:csharp": "dotnet run --project spec-to-types/SpecToTypes/SpecToTypes.csproj -- --spec spec-to-types/CSharpCliDemo/sleep-spec.txt --target csharp --csharp-namespace CSharpCliDemo --out spec-to-types/CSharpCliDemo/GeneratedTypes.cs",
+    "demo:cli": "npm run spec:csharp && dotnet build spec-to-types/CSharpCliDemo/CSharpCliDemo.csproj --nologo",
+    "demo:reset": "git checkout -- spec-to-types/CSharpCliDemo/",
+    "slides:serve": "marp -s --engine ./tools/marp-animated-engine.mjs slides/ --port 8080",
+    "slides:watch": "marp --no-stdin -w --engine ./tools/marp-animated-engine.mjs slides/deck.md -o dist/slides.html",
+    "slides:html": "marp --no-stdin --engine ./tools/marp-animated-engine.mjs slides/deck.md -o dist/slides.html",
+    "slides:html:static": "marp --no-stdin slides/deck.md -o dist/slides-static.html",
+    "slides:pdf": "marp --no-stdin slides/deck.md --pdf -o dist/slides.pdf",
+    "slides:ogp": "marp --no-stdin slides/deck.md --image png -o dist/ogp.png",
+    "slides:pptx": "marp --no-stdin slides/deck.md --pptx -o dist/slides.pptx",
+    "slides:pptx:editable": "node tools/export-editable-pptx.mjs slides/deck.md dist/slides-editable.pptx"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.2.3",
+    "js-yaml": "^5.6.1",
+    "node-html-parser": "^9.0.22",
+    "pptxgenjs": "^4.0.1"
+  }
+}
