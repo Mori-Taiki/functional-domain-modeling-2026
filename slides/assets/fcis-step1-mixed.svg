@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 516" width="1160" height="516" role="img" aria-label="Step 1: I/O・mutableと純粋な処理が1つの手続きに混在している構造">
+  <defs>
+    <style>
+      .sans { font-family: 'BIZ UDPGothic', 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Sans', sans-serif; }
+      .axis-label { font-size: 16px; font-weight: 800; fill: #6e625a; }
+      .card-title { font-size: 21px; font-weight: 700; fill: #181210; }
+      .badge-text { font-size: 15px; font-weight: 800; fill: #ffffff; }
+      .legend-text { font-size: 17px; font-weight: 700; fill: #221b18; }
+    </style>
+    <marker id="arr-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6e625a"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="516" fill="#fffdf9"/>
+
+  <!-- Left execution order axis -->
+  <g class="sans">
+    <text x="150" y="34" text-anchor="middle" class="axis-label">先頭</text>
+    <line x1="150" y1="48" x2="150" y2="458" stroke="#6e625a" stroke-width="2.5" marker-end="url(#arr-axis)"/>
+    <text x="150" y="492" text-anchor="middle" class="axis-label">末尾</text>
+  </g>
+
+  <!-- Outer container (single mixed procedure) -->
+  <rect x="220" y="24" width="640" height="468" rx="16" fill="#f9f5ef" stroke="#d8cdc0" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <!-- 6 Mixed Blocks (x=252, w=576, h=56, step=72) -->
+  <!-- 1. I/O: DB読込 -->
+  <g transform="translate(252, 48)">
+    <rect width="576" height="56" rx="11" fill="#fdeceb" stroke="#e57373" stroke-width="2.2"/>
+    <rect x="14" y="12" width="108" height="32" rx="7" fill="#b42318"/>
+    <text x="68" y="33" text-anchor="middle" class="sans badge-text">I/O</text>
+    <text x="144" y="35" class="sans card-title">DB読込</text>
+  </g>
+
+  <!-- 2. 純粋: 時刻チェック -->
+  <g transform="translate(252, 120)">
+    <rect width="576" height="56" rx="11" fill="#e5f4f8" stroke="#086278" stroke-width="2.2"/>
+    <rect x="14" y="12" width="108" height="32" rx="7" fill="#086278"/>
+    <text x="68" y="33" text-anchor="middle" class="sans badge-text">判断</text>
+    <text x="144" y="35" class="sans card-title">時刻チェック</text>
+  </g>
+
+  <!-- 3. I/O: 現在時刻を取得 -->
+  <g transform="translate(252, 192)">
+    <rect width="576" height="56" rx="11" fill="#fdeceb" stroke="#e57373" stroke-width="2.2"/>
+    <rect x="14" y="12" width="108" height="32" rx="7" fill="#b42318"/>
+    <text x="68" y="33" text-anchor="middle" class="sans badge-text">I/O・外界</text>
+    <text x="144" y="35" class="sans card-title">現在時刻を取得</text>
+  </g>
+
+  <!-- 4. mutable: 状態を書き換え -->
+  <g transform="translate(252, 264)">
+    <rect width="576" height="56" rx="11" fill="#fdf2e9" stroke="#cf4a24" stroke-width="2.2"/>
+    <rect x="14" y="12" width="108" height="32" rx="7" fill="#b03a18"/>
+    <text x="68" y="33" text-anchor="middle" class="sans badge-text">mutable</text>
+    <text x="144" y="35" class="sans card-title">状態を書き換え</text>
+  </g>
+
+  <!-- 5. I/O: DB保存 -->
+  <g transform="translate(252, 336)">
+    <rect width="576" height="56" rx="11" fill="#fdeceb" stroke="#e57373" stroke-width="2.2"/>
+    <rect x="14" y="12" width="108" height="32" rx="7" fill="#b42318"/>
+    <text x="68" y="33" text-anchor="middle" class="sans badge-text">I/O</text>
+    <text x="144" y="35" class="sans card-title">DB保存</text>
+  </g>
+
+  <!-- 6. 純粋: 結果メッセージ生成 -->
+  <g transform="translate(252, 408)">
+    <rect width="576" height="56" rx="11" fill="#e5f4f8" stroke="#086278" stroke-width="2.2"/>
+    <rect x="14" y="12" width="108" height="32" rx="7" fill="#086278"/>
+    <text x="68" y="33" text-anchor="middle" class="sans badge-text">判断</text>
+    <text x="144" y="35" class="sans card-title">結果メッセージ生成</text>
+  </g>
+
+  <!-- Minimal Legend on Right -->
+  <g transform="translate(904, 184)" class="sans">
+    <rect width="24" height="24" rx="6" fill="#b42318"/>
+    <text x="36" y="18" class="legend-text">I/O・外界依存</text>
+
+    <rect y="48" width="24" height="24" rx="6" fill="#b03a18"/>
+    <text x="36" y="66" class="legend-text">mutable 変更</text>
+
+    <rect y="96" width="24" height="24" rx="6" fill="#086278"/>
+    <text x="36" y="114" class="legend-text">純粋な判断</text>
+  </g>
+</svg>

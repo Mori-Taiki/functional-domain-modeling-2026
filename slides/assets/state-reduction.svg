@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 516" width="1160" height="516" role="img" aria-label="素朴なオブジェクト指向はずっと12通りの状態を持ち続け、関数型ドメインモデルは境界の変換で3状態に絞り込まれる">
+  <defs>
+    <style>
+      .sans { font-family: 'BIZ UDPGothic', 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Sans', sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Noto Sans Mono CJK JP', 'Consolas', monospace; }
+      .phase { font-size: 16px; font-weight: 700; fill: #6e625a; }
+      .title { font-size: 21px; font-weight: 800; fill: #181210; }
+      .box-label { font-size: 18px; font-weight: 700; fill: #181210; }
+      .lane-ok { fill: none; stroke: #086278; stroke-width: 4.5; stroke-linecap: round; }
+      .lane-ng { fill: none; stroke: #cf3b2e; stroke-width: 3.5; stroke-dasharray: 8 7; stroke-linecap: round; }
+    </style>
+
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#086278"/>
+    </marker>
+    <marker id="arr-ng" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#cf3b2e"/>
+    </marker>
+  </defs>
+
+  <!-- Slide-matching background -->
+  <rect width="1160" height="516" fill="#fffdf9"/>
+
+  <!-- Minimal phase labels -->
+  <g class="sans">
+    <text x="275" y="28" text-anchor="middle" class="phase">入力</text>
+    <text x="455" y="28" text-anchor="middle" class="phase">変換</text>
+    <text x="750" y="28" text-anchor="middle" class="phase">後続の処理</text>
+  </g>
+
+  <!-- Vertical divider between Row Title and Diagram -->
+  <line x1="215" y1="44" x2="215" y2="496" stroke="#e8dfd5" stroke-width="1.5"/>
+
+  <!-- Horizontal divider between Naive Object-Oriented and Functional Domain Model -->
+  <line x1="28" y1="272" x2="1132" y2="272" stroke="#d8cdc0" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- =========================================================
+       TOP: 素朴なオブジェクト指向 (12 states persist all the way)
+       ========================================================= -->
+  <g class="sans">
+    <!-- Left label -->
+    <text x="32" y="114" class="title">素朴な</text>
+    <text x="32" y="142" class="title">オブジェクト指向</text>
+    <rect x="32" y="158" width="154" height="36" rx="18" fill="#fdeceb" stroke="#e57373" stroke-width="1.5"/>
+    <text x="109" y="182" text-anchor="middle" font-size="17" font-weight="800" fill="#b42318">ずっと 12</text>
+
+    <!-- Wide 12-lane background band -->
+    <rect x="240" y="56" width="760" height="190" rx="10" fill="#fdeceb" fill-opacity="0.45"/>
+
+    <!-- Input count pill -->
+    <text x="275" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="#463a33">12</text>
+
+    <!-- 12 continuous lines (3 valid + 9 invalid) -->
+    <line x1="250" y1="68" x2="992" y2="68" class="lane-ok" marker-end="url(#arr-ok)"/>
+    <line x1="250" y1="83" x2="992" y2="83" class="lane-ok" marker-end="url(#arr-ok)"/>
+    <line x1="250" y1="98" x2="992" y2="98" class="lane-ok" marker-end="url(#arr-ok)"/>
+
+    <line x1="250" y1="113" x2="992" y2="113" class="lane-ng" marker-end="url(#arr-ng)"/>
+    <line x1="250" y1="128" x2="992" y2="128" class="lane-ng" marker-end="url(#arr-ng)"/>
+    <line x1="250" y1="143" x2="992" y2="143" class="lane-ng" marker-end="url(#arr-ng)"/>
+    <line x1="250" y1="158" x2="992" y2="158" class="lane-ng" marker-end="url(#arr-ng)"/>
+    <line x1="250" y1="173" x2="992" y2="173" class="lane-ng" marker-end="url(#arr-ng)"/>
+    <line x1="250" y1="188" x2="992" y2="188" class="lane-ng" marker-end="url(#arr-ng)"/>
+    <line x1="250" y1="203" x2="992" y2="203" class="lane-ng" marker-end="url(#arr-ng)"/>
+    <line x1="250" y1="218" x2="992" y2="218" class="lane-ng" marker-end="url(#arr-ng)"/>
+    <line x1="250" y1="233" x2="992" y2="233" class="lane-ng" marker-end="url(#arr-ng)"/>
+
+    <!-- 3 Downstream Processing Boxes (tall, spanning all 12 states, each with red 'if' bar) -->
+    <g transform="translate(560, 62)">
+      <rect width="108" height="178" rx="10" fill="#ffffff" stroke="#d8cdc0" stroke-width="2"/>
+      <path d="M 0 10 A 10 10 0 0 1 10 0 L 30 0 L 30 178 L 10 178 A 10 10 0 0 1 0 168 Z" fill="#b42318"/>
+      <text x="15" y="95" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" class="mono">if</text>
+      <text x="69" y="96" text-anchor="middle" class="box-label">処理A</text>
+    </g>
+
+    <g transform="translate(700, 62)">
+      <rect width="108" height="178" rx="10" fill="#ffffff" stroke="#d8cdc0" stroke-width="2"/>
+      <path d="M 0 10 A 10 10 0 0 1 10 0 L 30 0 L 30 178 L 10 178 A 10 10 0 0 1 0 168 Z" fill="#b42318"/>
+      <text x="15" y="95" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" class="mono">if</text>
+      <text x="69" y="96" text-anchor="middle" class="box-label">処理B</text>
+    </g>
+
+    <g transform="translate(840, 62)">
+      <rect width="108" height="178" rx="10" fill="#ffffff" stroke="#d8cdc0" stroke-width="2"/>
+      <path d="M 0 10 A 10 10 0 0 1 10 0 L 30 0 L 30 178 L 10 178 A 10 10 0 0 1 0 168 Z" fill="#b42318"/>
+      <text x="15" y="95" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" class="mono">if</text>
+      <text x="69" y="96" text-anchor="middle" class="box-label">処理C</text>
+    </g>
+
+    <!-- Right Big Number -->
+    <rect x="1022" y="96" width="110" height="110" rx="16" fill="#fdeceb" stroke="#e57373" stroke-width="2.5"/>
+    <text x="1077" y="162" text-anchor="middle" font-size="44" font-weight="900" fill="#b42318">12</text>
+    <text x="1077" y="188" text-anchor="middle" font-size="15" font-weight="800" fill="#b42318">パターン</text>
+  </g>
+
+  <!-- =========================================================
+       BOTTOM: 関数型ドメインモデル (12 at input -> narrowed to 3!)
+       ========================================================= -->
+  <g class="sans">
+    <!-- Left label -->
+    <text x="32" y="356" class="title">関数型</text>
+    <text x="32" y="384" class="title">ドメインモデル</text>
+    <rect x="32" y="402" width="154" height="36" rx="18" fill="#e5f4f8" stroke="#66b2c7" stroke-width="1.5"/>
+    <text x="109" y="426" text-anchor="middle" font-size="17" font-weight="800" fill="#086278">12 → 3 に縮小</text>
+
+    <!-- Wide 12-lane band ONLY at input -->
+    <rect x="240" y="302" width="128" height="190" rx="10" fill="#fdeceb" fill-opacity="0.45"/>
+
+    <!-- Narrow 3-lane band AFTER conversion -->
+    <rect x="524" y="302" width="476" height="80" rx="10" fill="#e5f4f8" fill-opacity="0.85"/>
+
+    <!-- Input & Narrowed count numbers -->
+    <text x="275" y="296" text-anchor="middle" font-size="18" font-weight="800" fill="#463a33">12</text>
+    <text x="536" y="296" text-anchor="middle" font-size="18" font-weight="800" fill="#086278">3</text>
+
+    <!-- 3 Valid lines passing straight through the funnel -->
+    <line x1="250" y1="314" x2="992" y2="314" class="lane-ok" marker-end="url(#arr-ok)"/>
+    <line x1="250" y1="329" x2="992" y2="329" class="lane-ok" marker-end="url(#arr-ok)"/>
+    <line x1="250" y1="344" x2="992" y2="344" class="lane-ok" marker-end="url(#arr-ok)"/>
+
+    <!-- 9 Invalid lines entering input, then STOPPED at the funnel wall -->
+    <line x1="250" y1="359" x2="368" y2="359" class="lane-ng"/>
+    <line x1="250" y1="374" x2="368" y2="374" class="lane-ng"/>
+    <line x1="250" y1="389" x2="368" y2="389" class="lane-ng"/>
+    <line x1="250" y1="404" x2="368" y2="404" class="lane-ng"/>
+    <line x1="250" y1="419" x2="368" y2="419" class="lane-ng"/>
+    <line x1="250" y1="434" x2="368" y2="434" class="lane-ng"/>
+    <line x1="250" y1="449" x2="368" y2="449" class="lane-ng"/>
+    <line x1="250" y1="464" x2="368" y2="464" class="lane-ng"/>
+    <line x1="250" y1="479" x2="368" y2="479" class="lane-ng"/>
+
+    <!-- Funnel / Filter Shape (12 wide on left -> 3 narrow on right) -->
+    <polygon points="368,298 524,302 524,382 368,502" fill="#fdf2e9" fill-opacity="0.96" stroke="#cf4a24" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="404" y="324" width="84" height="36" rx="8" fill="#fdf2e9" fill-opacity="0.95"/>
+    <text x="446" y="349" text-anchor="middle" font-size="20" font-weight="800" fill="#b03a18">型変換</text>
+
+    <!-- Red X marks showing invalid 9 states blocked inside the funnel -->
+    <g fill="#cf3b2e" font-size="14" font-weight="900" text-anchor="middle">
+      <text x="388" y="364">×</text>
+      <text x="388" y="379">×</text>
+      <text x="388" y="394">×</text>
+      <text x="388" y="409">×</text>
+      <text x="388" y="424">×</text>
+      <text x="388" y="439">×</text>
+      <text x="388" y="454">×</text>
+      <text x="388" y="469">×</text>
+      <text x="388" y="484">×</text>
+    </g>
+
+    <!-- 3 Compact Downstream Processing Boxes (NO 'if' bars, compact height!) -->
+    <g transform="translate(560, 306)">
+      <rect width="108" height="72" rx="10" fill="#ffffff" stroke="#086278" stroke-width="2.2"/>
+      <text x="54" y="43" text-anchor="middle" class="box-label">処理A</text>
+    </g>
+
+    <g transform="translate(700, 306)">
+      <rect width="108" height="72" rx="10" fill="#ffffff" stroke="#086278" stroke-width="2.2"/>
+      <text x="54" y="43" text-anchor="middle" class="box-label">処理B</text>
+    </g>
+
+    <g transform="translate(840, 306)">
+      <rect width="108" height="72" rx="10" fill="#ffffff" stroke="#086278" stroke-width="2.2"/>
+      <text x="54" y="43" text-anchor="middle" class="box-label">処理C</text>
+    </g>
+
+    <!-- Right Big Number -->
+    <rect x="1022" y="287" width="110" height="110" rx="16" fill="#e5f4f8" stroke="#086278" stroke-width="2.5"/>
+    <text x="1077" y="353" text-anchor="middle" font-size="44" font-weight="900" fill="#086278">3</text>
+    <text x="1077" y="379" text-anchor="middle" font-size="15" font-weight="800" fill="#086278">パターン</text>
+  </g>
+
+  <!-- Minimal 2-word legend at bottom right -->
+  <g transform="translate(620, 498)" class="sans" font-size="14" font-weight="700" fill="#463a33">
+    <line x1="0" y1="-5" x2="36" y2="-5" class="lane-ok"/>
+    <text x="46" y="0">有効な状態 (3)</text>
+
+    <line x1="190" y1="-5" x2="226" y2="-5" class="lane-ng"/>
+    <text x="236" y="0">無効な状態 (9)</text>
+  </g>
+</svg>

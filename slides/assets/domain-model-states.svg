@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 364" width="1160" height="364" role="img" aria-label="上段Beforeはオプショナルプロパティのまま同じSleepRecord型の値を書き換えて進め、下段Afterは未記録型から入眠のみ記録型、記録完了型または時刻逆転型へ型ごとに遷移する図">
+  <defs>
+    <style>
+      .sans { font-family: 'BIZ UDPGothic', 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Sans', sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Noto Sans Mono CJK JP', 'Consolas', monospace; }
+    </style>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8c7d73"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#cf4a24"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#086278"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b42318"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="364" fill="#fffdf9"/>
+  <line x1="140" y1="8" x2="140" y2="356" stroke="#e8dfd5" stroke-width="1.5"/>
+  <line x1="14" y1="146" x2="1146" y2="146" stroke="#d8cdc0" stroke-width="1.8" stroke-dasharray="6 5"/>
+
+  <!-- TOP LANE (BEFORE) -->
+  <g class="sans">
+    <rect x="14" y="20" width="112" height="28" rx="14" fill="#fdeceb" stroke="#e57373" stroke-width="1.5"/>
+    <text x="70" y="39" text-anchor="middle" font-size="14" font-weight="800" fill="#b42318">Before</text>
+    <text x="70" y="72" text-anchor="middle" font-size="13.5" font-weight="800" fill="#221b18">オプショナル</text>
+    <text x="70" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#221b18">のまま進める</text>
+    <text x="70" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">型はずっと同じ</text>
+
+    <g transform="translate(156, 16)">
+      <rect width="224" height="112" rx="12" fill="#ffffff" stroke="#e57373" stroke-width="1.8"/>
+      <rect width="224" height="28" rx="12" fill="#fdeceb"/>
+      <rect y="14" width="224" height="14" fill="#fdeceb"/>
+      <text x="112" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b42318" class="mono">SleepRecord</text>
+      <g class="mono" font-size="12.5" font-weight="700">
+        <text x="14" y="50" fill="#463a33">Status: NotStarted</text>
+        <text x="14" y="74" fill="#b42318">Start : null</text>
+        <text x="14" y="98" fill="#b42318">End   : null</text>
+      </g>
+    </g>
+
+    <line x1="384" y1="72" x2="466" y2="72" stroke="#8c7d73" stroke-width="2.6" marker-end="url(#arr-muted)"/>
+    <text x="425" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6e625a">入眠を記録</text>
+    <text x="425" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#8c7d73">書き換え</text>
+
+    <g transform="translate(476, 16)">
+      <rect width="224" height="112" rx="12" fill="#ffffff" stroke="#e57373" stroke-width="1.8"/>
+      <rect width="224" height="28" rx="12" fill="#fdeceb"/>
+      <rect y="14" width="224" height="14" fill="#fdeceb"/>
+      <text x="112" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b42318" class="mono">SleepRecord</text>
+      <g class="mono" font-size="12.5" font-weight="700">
+        <text x="14" y="50" fill="#463a33">Status: Sleeping</text>
+        <text x="14" y="74" fill="#221b18">Start : 21:30</text>
+        <text x="14" y="98" fill="#b42318">End   : null</text>
+      </g>
+    </g>
+
+    <line x1="704" y1="72" x2="786" y2="72" stroke="#8c7d73" stroke-width="2.6" marker-end="url(#arr-muted)"/>
+    <text x="745" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6e625a">起床を記録</text>
+    <text x="745" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#8c7d73">書き換え</text>
+
+    <g transform="translate(796, 16)">
+      <rect width="224" height="112" rx="12" fill="#ffffff" stroke="#e57373" stroke-width="1.8"/>
+      <rect width="224" height="28" rx="12" fill="#fdeceb"/>
+      <rect y="14" width="224" height="14" fill="#fdeceb"/>
+      <text x="112" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b42318" class="mono">SleepRecord</text>
+      <g class="mono" font-size="12.5" font-weight="700">
+        <text x="14" y="50" fill="#463a33">Status: Completed</text>
+        <text x="14" y="74" fill="#221b18">Start : 21:30 <tspan font-size="11" fill="#b42318">(null可)</tspan></text>
+        <text x="14" y="98" fill="#221b18">End   : 06:45 <tspan font-size="11" fill="#b42318">(null可)</tspan></text>
+      </g>
+    </g>
+
+    <g transform="translate(1032, 24)">
+      <rect width="114" height="96" rx="12" fill="#fdeceb" stroke="#e57373" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="57" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#b42318">型が変わらない</text>
+      <text x="57" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="#463a33">× null のまま</text>
+      <text x="57" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#463a33">× 順序飛ばし可</text>
+      <text x="57" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="#463a33">× 時刻逆転可</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM LANE (AFTER) -->
+  <g class="sans">
+    <rect x="14" y="196" width="112" height="28" rx="14" fill="#e5f4f8" stroke="#66b2c7" stroke-width="1.5"/>
+    <text x="70" y="215" text-anchor="middle" font-size="14" font-weight="800" fill="#086278">After</text>
+    <text x="70" y="248" text-anchor="middle" font-size="13.5" font-weight="800" fill="#221b18">状態ごとに</text>
+    <text x="70" y="268" text-anchor="middle" font-size="13.5" font-weight="800" fill="#221b18">型を分ける</text>
+    <text x="70" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="#086278">不正状態は不能</text>
+
+    <g transform="translate(156, 210)">
+      <rect width="144" height="78" rx="14" fill="#f9f5ef" stroke="#8c7d73" stroke-width="2.2"/>
+      <text x="72" y="46" text-anchor="middle" font-size="19" font-weight="800" fill="#463a33">未記録</text>
+    </g>
+
+    <rect x="334" y="164" width="104" height="34" rx="10" fill="#ffffff" stroke="#8c7d73" stroke-width="1.8"/>
+    <text x="386" y="186" text-anchor="middle" font-size="14" font-weight="800" fill="#463a33">入眠時刻</text>
+    <path d="M 386 198 L 386 233 Q 386 249 402 249" fill="none" stroke="#8c7d73" stroke-width="2.4"/>
+
+    <line x1="304" y1="249" x2="466" y2="249" stroke="#cf4a24" stroke-width="3.4" marker-end="url(#arr-terra)"/>
+    <text x="385" y="276" text-anchor="middle" font-size="14.5" font-weight="800" fill="#b03a18">入眠を記録</text>
+
+    <g transform="translate(476, 202)">
+      <rect width="194" height="94" rx="14" fill="#fdf2e9" stroke="#cf4a24" stroke-width="2.2"/>
+      <text x="97" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="#b03a18">入眠のみ記録</text>
+      <rect x="24" y="46" width="146" height="34" rx="8" fill="#ffffff" stroke="#e0a986" stroke-width="1.8"/>
+      <text x="97" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#463a33">入眠時刻</text>
+    </g>
+
+    <rect x="696" y="164" width="104" height="34" rx="10" fill="#ffffff" stroke="#8c7d73" stroke-width="1.8"/>
+    <text x="748" y="186" text-anchor="middle" font-size="14" font-weight="800" fill="#463a33">起床時刻</text>
+    <path d="M 748 198 L 748 233 Q 748 249 764 249" fill="none" stroke="#8c7d73" stroke-width="2.4"/>
+
+    <line x1="674" y1="249" x2="814" y2="249" stroke="#463a33" stroke-width="3.4"/>
+    <text x="744" y="276" text-anchor="middle" font-size="14.5" font-weight="800" fill="#221b18">起床を記録</text>
+
+    <path d="M 814 249 C 848 249, 852 215, 886 215" fill="none" stroke="#086278" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+    <path d="M 814 249 C 848 249, 852 318, 886 318" fill="none" stroke="#b42318" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" marker-end="url(#arr-red)"/>
+
+    <g transform="translate(896, 168)">
+      <rect width="250" height="94" rx="14" fill="#e5f4f8" stroke="#086278" stroke-width="2.2"/>
+      <text x="125" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="#086278">記録完了</text>
+      <rect x="14" y="46" width="106" height="34" rx="8" fill="#ffffff" stroke="#66b2c7" stroke-width="1.8"/>
+      <text x="67" y="68" text-anchor="middle" font-size="13.5" font-weight="800" fill="#463a33">入眠時刻</text>
+      <rect x="130" y="46" width="106" height="34" rx="8" fill="#ffffff" stroke="#66b2c7" stroke-width="1.8"/>
+      <text x="183" y="68" text-anchor="middle" font-size="13.5" font-weight="800" fill="#463a33">起床時刻</text>
+    </g>
+
+    <g transform="translate(896, 288)">
+      <rect width="250" height="60" rx="14" fill="#fdeceb" stroke="#b42318" stroke-width="2.2"/>
+      <text x="125" y="37" text-anchor="middle" font-size="18.5" font-weight="800" fill="#b42318">時刻逆転</text>
+    </g>
+  </g>
+</svg>
