@@ -6,7 +6,7 @@ size: 16:9
 title: 娘よ、親に向かってなんだそのオプショナル型は
 description: テックカンフ 2026 冬 発表資料 〜 命題を型で表現し、テストと手続きを減らして問題領域に向き合う方法 〜（関数型ドメインモデリング / C# 15 / F# 11）
 url: https://mori-taiki.github.io/functional-domain-modeling-2026/
-image: https://mori-taiki.github.io/functional-domain-modeling-2026/ogp.png
+image: https://mori-taiki.github.io/functional-domain-modeling-2026/ogp.png?v=2
 footer: テックカンフ 2026 冬 | 娘よ、親に向かってなんだそのオプショナル型は
 ---
 
